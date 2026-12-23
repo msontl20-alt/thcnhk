@@ -257,7 +257,7 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
       {
         id: 'cn5-p1',
         semester: 1,
-        title: 'Phần 1: Công nghệ và đời sống (Bài 1 – 5)',
+        title: 'Phần 1: Công nghệ và đời sống (Bài 1 – 6)',
         lessons: [
           {
             id: 'cn5-b1',
@@ -307,14 +307,7 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
               '4 lưu ý an toàn và 4 quy tắc giao tiếp: tuyệt đối không sử dụng điện thoại khi đang cắm sạc, không nghe gọi ở trạm xăng hoặc nơi trời sấm sét, bảo mật số/tin nhắn; khi nghe gọi cần chào hỏi, xưng danh lịch sự và nói năng nhỏ nhẹ, rõ ràng.'
             ],
             remember: 'Thuộc 5 số khẩn cấp (111–115), không dùng điện thoại khi đang sạc pin và luôn giao tiếp lịch sự qua điện thoại.'
-          }
-        ]
-      },
-      {
-        id: 'cn5-p1-hk2',
-        semester: 2,
-        title: 'Phần 1: Công nghệ và đời sống — Thiết bị gia đình (Bài 6)',
-        lessons: [
+          },
           {
             id: 'cn5-b6',
             title: 'Bài 6: Sử dụng tủ lạnh',
