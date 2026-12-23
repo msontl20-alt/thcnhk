@@ -126,7 +126,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
       lesson: 'Bài 4: Làm việc với máy tính',
       difficulty: 'medium',
       type: 'text',
-      question: 'Sau khoảng bao nhiêu phút sử dụng máy tính liên tục thì em nên nghỉ ngơi, nhìn ra xa để bảo vệ mắt? (Nhập số, ví dụ: 30)',
+      question: 'Sau khoảng bao nhiêu phút sử dụng máy tính liên tục thì em nên nghỉ ngơi, nhìn ra xa để bảo vệ mắt? (Nhập số phút)',
       correct: '30',
       acceptedAnswers: ['30', '30 phút'],
       explanation: 'Nên nghỉ giải lao khoảng 5–10 phút sau mỗi 30 phút dùng máy tính để tránh mỏi mắt và cận thị.'
@@ -1104,6 +1104,65 @@ export const questionsGrade3: Record<Subject, Question[]> = {
       ],
       correct: 0,
       explanation: 'Máy tính hỗ trợ tìm tư liệu ảnh, soạn nội dung, thiết kế trình chiếu đẹp và lưu trữ sản phẩm.'
+    },
+    {
+      id: 3183,
+      semester: 1,
+      lesson: 'Bài 1: Thông tin và quyết định',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Trên đường đi học về, nghe thấy tiếng còi xe cứu hỏa vang lên phía sau, bạn Nam nhanh chóng đi sát vào lề đường bên phải để nhường đường. Thông tin Nam vừa thu nhận được là gì?',
+      options: [
+        'Nam đi sát vào lề đường bên phải',
+        'Tiếng còi xe cứu hỏa',
+        'Chiếc xe cứu hỏa đang chạy rất nhanh',
+        'Nam nhường đường cho xe đi qua'
+      ],
+      correct: 1,
+      explanation: 'Thông tin bạn Nam thu nhận qua thính giác là "tiếng còi xe cứu hỏa"; còn việc đi sát lề đường là quyết định hành động.'
+    },
+    {
+      id: 3184,
+      semester: 1,
+      lesson: 'Bài 5: Sử dụng bàn phím',
+      difficulty: 'easy',
+      type: 'tf',
+      question: 'Nhận định: Khi gõ phím xong, em cần đưa hai bàn tay trở về vị trí xuất phát trên hàng phím cơ sở. ĐÚNG hay SAI?',
+      questionVisual: 'keyboard',
+      correct: true,
+      explanation: 'Đúng! Đưa các ngón tay về hàng phím cơ sở (A-S-D-F và J-K-L-;) giúp gõ nhanh, chính xác và không bị mỏi tay.'
+    },
+    {
+      id: 3185,
+      semester: 1,
+      lesson: 'Bài 6: Khám phá thông tin trên Internet',
+      difficulty: 'easy',
+      type: 'tf',
+      question: 'Nhận định: Khi sử dụng Internet, học sinh cần có sự đồng ý và hướng dẫn của thầy cô hoặc cha mẹ để bảo đảm an toàn. ĐÚNG hay SAI?',
+      correct: true,
+      explanation: 'Đúng! Không phải mọi thông tin trên Internet đều chính xác hoặc phù hợp lứa tuổi nên cần có người lớn đồng hành, hướng dẫn.'
+    },
+    {
+      id: 3186,
+      semester: 1,
+      lesson: 'Bài 4: Làm việc với máy tính',
+      difficulty: 'medium',
+      type: 'match',
+      question: 'Hãy nối thao tác với chuột ở cột trái với cách thực hiện thích hợp ở cột phải.',
+      leftItems: [
+        'Nháy chuột',
+        'Nháy nút phải chuột',
+        'Nháy đúp chuột',
+        'Kéo thả chuột'
+      ],
+      rightItems: [
+        'Dùng ngón trỏ nhấn nút trái chuột hai lần liên tiếp thật nhanh',
+        'Dùng ngón giữa nhấn nút phải chuột một lần',
+        'Nhấn giữ nút trái chuột, di chuyển con trỏ đến vị trí mới rồi thả tay',
+        'Dùng ngón trỏ nhấn nút trái chuột một lần rồi thả tay'
+      ],
+      correct: { 0: 3, 1: 1, 2: 0, 3: 2 },
+      explanation: 'Nháy chuột: trái 1 lần; Nháy nút phải: giữa nhấn phải 1 lần; Nháy đúp: trái 2 lần liên tiếp thật nhanh; Kéo thả: giữ nút trái, kéo và thả.'
     }
   ],
   congnghe: [
@@ -1401,6 +1460,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
       type: 'text',
       question: 'Mặt sau của tờ giấy thủ công thường có in các ô vuông (kẻ ô ____) để giúp em đo và cắt thẳng dễ dàng hơn.',
       correct: 'li',
+      acceptedAnswers: ['li', 'ly'],
       explanation: 'Các ô li giúp đếm số ô để xác định kích thước chính xác khi gấp hoặc cắt giấy.'
     },
     {
@@ -1795,6 +1855,67 @@ export const questionsGrade3: Record<Subject, Question[]> = {
       ],
       correct: 0,
       explanation: 'Quy trình 4 bước: Cắt 2 tấm bìa chuẩn kích thước -> Dán chồng cho cứng -> Chia vạch 1 cm đều đặn -> Trang trí và hoàn thiện.'
+    },
+    {
+      id: 3253,
+      semester: 1,
+      lesson: 'Bài 1: Tự nhiên và công nghệ',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Đối tượng nào dưới đây là đối tượng tự nhiên?',
+      options: [
+        'Quạt bàn',
+        'Nồi cơm điện',
+        'Cây bàng',
+        'Đèn học'
+      ],
+      correct: 2,
+      explanation: 'Cây bàng có sẵn trong tự nhiên nên là đối tượng tự nhiên; quạt bàn, nồi cơm điện và đèn học do con người tạo ra là sản phẩm công nghệ.'
+    },
+    {
+      id: 3254,
+      semester: 1,
+      lesson: 'Bài 2: Sử dụng đèn học',
+      difficulty: 'medium',
+      type: 'mcq',
+      question: 'Thứ tự 4 bước sử dụng đèn học đúng cách và an toàn là gì?',
+      questionVisual: 'lamp',
+      options: [
+        'Đặt đèn ở vị trí phù hợp -> Bật đèn -> Điều chỉnh độ cao, độ sáng, hướng chiếu -> Tắt đèn khi không sử dụng',
+        'Bật đèn -> Đặt đèn -> Tắt đèn -> Điều chỉnh độ sáng',
+        'Tắt đèn -> Điều chỉnh hướng chiếu -> Bật đèn -> Đặt đèn',
+        'Điều chỉnh bóng đèn đang nóng bằng tay trần -> Bật đèn -> Tắt đèn'
+      ],
+      correct: 0,
+      explanation: 'Sử dụng đèn học theo 4 bước: Đặt đúng vị trí (đối diện tay thuận) -> Bật đèn -> Điều chỉnh độ cao/độ sáng/hướng -> Tắt khi không dùng.'
+    },
+    {
+      id: 3255,
+      semester: 1,
+      lesson: 'Bài 4: Sử dụng máy thu thanh (Ra-đi-ô)',
+      difficulty: 'easy',
+      type: 'tf',
+      question: 'Nhận định: Muốn máy thu thanh (ra-đi-ô) kêu to hơn, em xoay núm dò kênh (TUNING). ĐÚNG hay SAI?',
+      questionVisual: 'radio',
+      correct: false,
+      explanation: 'Sai! Núm dò kênh (TUNING) chỉ dùng để dò/chọn kênh phát thanh; muốn chỉnh âm lượng to nhỏ phải vặn nút Volume.'
+    },
+    {
+      id: 3256,
+      semester: 1,
+      lesson: 'Bài 6: An toàn với môi trường công nghệ trong gia đình',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Vì sao không nên để bàn là đang nóng ở gần người?',
+      questionVisual: 'hazard',
+      options: [
+        'Vì bàn là có thể làm quần áo bị bẩn',
+        'Vì có thể vô tình chạm vào bàn là và bị bỏng',
+        'Vì bàn là sẽ nhanh nguội hơn',
+        'Vì bàn là sẽ tốn thêm điện'
+      ],
+      correct: 1,
+      explanation: 'Bàn là đang nóng tỏa nhiệt rất cao, nếu để gần người có thể vô tình chạm vào gây bỏng nặng.'
     }
   ]
 };

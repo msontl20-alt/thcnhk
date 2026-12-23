@@ -794,6 +794,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
       question: 'Trong thẻ Home -> nhóm Paragraph của PowerPoint, nút lệnh có tên ____ (dấu chấm đầu dòng) giúp tạo danh sách liệt kê gọn gàng.',
       questionVisual: 'powerpoint',
       correct: 'bullets',
+      acceptedAnswers: ['bullets', 'bullet'],
       explanation: 'Nút lệnh Bullets giúp tạo các kí hiệu đầu dòng cho từng ý liệt kê trên trang chiếu.'
     },
     {
@@ -1146,6 +1147,72 @@ export const questionsGrade4: Record<Subject, Question[]> = {
       question: 'Nhận định: Khối lệnh "đi tới <tên nhân vật khác>" giúp một nhân vật luôn di chuyển bám theo vị trí của nhân vật kia trên sân khấu Scratch. ĐÚNG hay SAI?',
       correct: true,
       explanation: 'Đúng! Nhờ lệnh này, em có thể lập trình nhân vật này đuổi theo hoặc gắn kèm với nhân vật khác.'
+    },
+    {
+      id: 4186,
+      semester: 1,
+      lesson: 'Bài 1: Phần cứng và phần mềm',
+      difficulty: 'medium',
+      type: 'mcq',
+      question: 'Nếu thiếu một trong hai thành phần phần cứng hoặc phần mềm thì máy tính có hoạt động được không?',
+      options: [
+        'Có, phần cứng tự hoạt động được mà không cần phần mềm',
+        'Có, phần mềm tự chạy ngoài màn hình mà không cần phần cứng',
+        'Không, máy tính cần cả phần cứng và phần mềm kết hợp mới hoạt động được',
+        'Chỉ cần có chuột là máy tính hoạt động đầy đủ'
+      ],
+      correct: 2,
+      explanation: 'Phần mềm lưu trữ trong phần cứng và điều khiển phần cứng hoạt động; thiếu một trong hai thì máy tính không thể hoạt động.'
+    },
+    {
+      id: 4187,
+      semester: 1,
+      lesson: 'Bài 5: Thao tác với tệp và thư mục',
+      difficulty: 'medium',
+      type: 'match',
+      question: 'Hãy nối thao tác với tệp, thư mục ở cột trái với nút lệnh tương ứng ở cột phải.',
+      leftItems: [
+        'Sao chép tệp hoặc thư mục',
+        'Xoá tệp hoặc thư mục',
+        'Đổi tên tệp hoặc thư mục',
+        'Tạo thư mục mới'
+      ],
+      rightItems: [
+        'Delete',
+        'Rename',
+        'New folder',
+        'Copy'
+      ],
+      correct: { 0: 3, 1: 0, 2: 1, 3: 2 },
+      explanation: 'Copy (sao chép), Delete (xoá), Rename (đổi tên) và New folder (tạo thư mục mới).'
+    },
+    {
+      id: 4188,
+      semester: 1,
+      lesson: 'Bài 7: Tạo bài trình chiếu',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Khi tạo bài trình chiếu mới để giới thiệu về trường lớp, trang đầu tiên thường được dùng làm trang gì?',
+      questionVisual: 'powerpoint',
+      options: [
+        'Trang tiêu đề (chứa tên chủ đề, người thực hiện)',
+        'Trang kết thúc bài thuyết trình',
+        'Trang nội dung chi tiết số 1',
+        'Trang danh mục hình ảnh'
+      ],
+      correct: 0,
+      explanation: 'Trang chiếu đầu tiên của bài trình chiếu thường là trang tiêu đề ghi rõ tên chủ đề và tên người/nhóm thực hiện.'
+    },
+    {
+      id: 4189,
+      semester: 1,
+      lesson: 'Bài 9: Hiệu ứng chuyển trang chiếu',
+      difficulty: 'easy',
+      type: 'tf',
+      question: 'Nhận định: Khi làm bài trình chiếu gồm nhiều trang, nên chọn mỗi trang một hiệu ứng chuyển động thật mạnh, kì lạ và thay đổi liên tục cho ấn tượng. ĐÚNG hay SAI?',
+      questionVisual: 'powerpoint',
+      correct: false,
+      explanation: 'Sai! Không nên lạm dụng hiệu ứng mạnh, kì lạ vì gây rối mắt và làm người xem mất tập trung; nên chọn hiệu ứng nhẹ nhàng, thống nhất.'
     }
   ],
   congnghe: [
@@ -2012,6 +2079,66 @@ export const questionsGrade4: Record<Subject, Question[]> = {
       question: 'Chú chuồn chuồn có thể đậu thăng bằng trên đầu ngón tay nhờ trọng tâm của toàn bộ vật rơi đúng vào điểm tựa ở đầu ____ nhọn.',
       correct: 'mỏ',
       explanation: 'Nhờ hai cánh uốn hướng ra phía trước cùng đất nặn đối trọng, trọng tâm rơi đúng vào vị trí đầu mỏ.'
+    },
+    {
+      id: 4262,
+      semester: 1,
+      lesson: 'Bài 1: Lợi ích của hoa và cây cảnh',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Vào các dịp lễ như Ngày Nhà giáo Việt Nam 20/11 hay Ngày Quốc tế Phụ nữ 8/3, mọi người thường tặng hoa nhau nhằm mục đích gì?',
+      questionVisual: 'flower',
+      options: [
+        'Thể hiện sự chúc mừng, lòng biết ơn, tình yêu thương và tình cảm tốt đẹp',
+        'Chỉ để dùng làm củi đốt trong nhà',
+        'Để làm giảm lượng ô-xi trong không khí',
+        'Vì bắt buộc theo quy định giao thông'
+      ],
+      correct: 0,
+      explanation: 'Tặng hoa vào dịp lễ 20/11, 8/3, Tết, sinh nhật thể hiện sự chúc mừng, lòng biết ơn và tình cảm tốt đẹp.'
+    },
+    {
+      id: 4263,
+      semester: 1,
+      lesson: 'Bài 2: Một số loại hoa và cây cảnh phổ biến',
+      difficulty: 'medium',
+      type: 'mcq',
+      question: 'Cây cảnh có đặc điểm lá dài, mọc thẳng đứng từ gốc, dày mọng nước, có vằn xanh và mép lá thường có viền vàng là cây gì?',
+      questionVisual: 'flower',
+      options: [
+        'Cây hoa sen',
+        'Cây lưỡi hổ',
+        'Cây hoa đào',
+        'Cây hoa hồng'
+      ],
+      correct: 1,
+      explanation: 'Cây lưỡi hổ nổi bật với lá dài thẳng đứng, dày, có các vằn ngang xanh đậm-nhạt và viền vàng; cây có khả năng lọc khí độc tốt.'
+    },
+    {
+      id: 4264,
+      semester: 1,
+      lesson: 'Bài 3: Vật liệu và dụng cụ trồng hoa, cây cảnh trong chậu',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Nhóm vật liệu nào sau đây đều có thể dùng để làm chậu trồng hoa, cây cảnh?',
+      options: [
+        'Nhựa, xi măng, gốm, gỗ',
+        'Giấy ăn, bông gòn, vải mỏng',
+        'Đường, muối, bột mì',
+        'Giấy vở, lá cây khô, rơm'
+      ],
+      correct: 0,
+      explanation: 'Chậu trồng cây thường làm từ vật liệu bền, giữ được giá thể và nước như nhựa, xi măng, gốm sứ, đất nung hoặc gỗ.'
+    },
+    {
+      id: 4265,
+      semester: 1,
+      lesson: 'Bài 4: Gieo hạt hoa, cây cảnh trong chậu',
+      difficulty: 'easy',
+      type: 'tf',
+      question: 'Nhận định: Sau khi gieo hạt hoa vào chậu và tưới ẩm, em nên đặt chậu ngay dưới ánh nắng gay gắt để hạt nhanh nảy mầm. ĐÚNG hay SAI?',
+      correct: false,
+      explanation: 'Sai! Đặt chậu dưới ánh nắng gay gắt làm nước bốc hơi nhanh, giá thể khô khiến hạt khó nảy mầm; nên đặt ở nơi thoáng mát, có ánh sáng nhẹ.'
     }
   ]
 };

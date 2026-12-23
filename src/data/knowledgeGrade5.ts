@@ -24,7 +24,8 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
             points: [
               'Học tập và giải trí lành mạnh: tra cứu từ điển, dịch ngôn ngữ (Google Translate), luyện khoa học (Kids Games Learning Science), xem phim giáo dục, chơi trò chơi rèn luyện tư duy.',
               'Trao đổi và hợp tác trực tuyến: gửi thư điện tử (email), nhắn tin, gọi video, thảo luận làm bài tập nhóm từ xa qua Zoom, Google Meet, Microsoft Teams.',
-              'Sáng tạo sản phẩm số: soạn văn bản có ảnh (Word), tạo bài trình chiếu (PowerPoint), vẽ tranh (Paint), lập trình trò chơi hoặc câu chuyện (ví dụ dùng 3 ngón tay phải điều khiển nhân vật bằng các phím mũi tên trong trò chơi Mê cung trên Scratch).'
+              'Sáng tạo sản phẩm số: soạn văn bản có ảnh (Word), tạo bài trình chiếu (PowerPoint), vẽ tranh (Paint), lập trình trò chơi hoặc câu chuyện (ví dụ dùng 3 ngón tay phải điều khiển nhân vật bằng các phím mũi tên trong trò chơi Mê cung trên Scratch).',
+              'Máy tính không thể suy nghĩ và thay thế hoàn toàn con người trong mọi công việc; con người cần biết lựa chọn, kiểm tra và sử dụng kết quả do máy tính hỗ trợ.'
             ],
             remember: 'Máy tính là công cụ đắc lực giúp em học tập, giải trí lành mạnh, trao đổi - hợp tác nhóm và tạo ra các sản phẩm số.'
           }
@@ -39,7 +40,7 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
             id: 'th5-b2',
             title: 'Bài 2: Tìm kiếm thông tin trên website',
             points: [
-              'Trang chủ (Homepage) là trang đầu tiên hiển thị khi truy cập website (thường có biểu tượng ngôi nhà để quay về); đầu trang thường liệt kê các mục chủ đề lớn và biểu tượng kính lúp (ô tìm kiếm) giúp tìm nhanh bài viết trên chính website đó.',
+              'Trang chủ (Homepage) là trang đầu tiên hiển thị khi truy cập website (thường có biểu tượng ngôi nhà để quay về). Thanh địa chỉ trình duyệt là nơi nhập địa chỉ website cần truy cập; danh mục chủ đề giúp tìm bài viết theo nhóm (Học đường, Giải trí, Thể thao) và ô kính lúp dùng để nhập từ khóa ngắn gọn, rõ ràng (không nhất thiết nhập cả câu dài).',
               'Lưu tài nguyên từ website: muốn tải ảnh về máy thì nháy chuột phải vào ảnh -> chọn Save image as... -> chọn thư mục lưu -> Save; muốn lấy đoạn văn bản thì chọn chữ -> nhấn Ctrl+C (sao chép) và Ctrl+V (dán).',
               'Chia sẻ thông tin với bạn qua mạng hoặc qua USB; khi rút USB phải thực hiện ngắt kết nối an toàn (bấm mũi tên ở góc dưới phải thanh tác vụ hoặc nháy phải vào ổ USB -> chọn Eject -> đợi hiện thông báo "Safe To Remove Hardware" mới rút).'
             ],
@@ -67,6 +68,7 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
             points: [
               'Tổ chức cây thư mục hợp lí: đặt tên thư mục và tệp ngắn gọn, thống nhất, gợi nhớ nội dung; phân loại khoa học theo một trong các tiêu chí như loại tệp, thời gian, chủ đề nội dung hoặc đối tượng/người sở hữu.',
               'Nên thường xuyên sắp xếp, xóa bớt tệp thừa để cấu trúc cây thư mục luôn gọn gàng, tránh đặt tên chung chung không rõ nghĩa.',
+              'Phân biệt thành phần cây thư mục: Ổ đĩa (như D:) là thư mục gốc; thư mục (như Thu-vien-anh) chứa tệp hoặc thư mục con; tệp có phần tên và phần mở rộng (VD: BaiHat.mp3 là tệp âm thanh, BuoiHoc.docx là tệp văn bản). Đường dẫn ghi theo thứ tự từ ổ đĩa đến tên tệp (VD: D:\\HocTap\\TinHoc\\BaiKiemTra.docx).',
               'Tìm nhanh tệp hoặc thư mục bằng ô tìm kiếm (Search) ở góc trên phải cửa sổ File Explorer / This PC; muốn biết tệp đang nằm ở thư mục nào thì nháy nút phải vào kết quả tìm được -> chọn Open file location.'
             ],
             remember: 'Đặt tên tệp/thư mục gợi nhớ, phân loại nhất quán và dùng ô Search + Open file location để tìm nhanh tệp bị quên vị trí.'
@@ -263,7 +265,7 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
             id: 'cn5-b1',
             title: 'Bài 1: Vai trò của công nghệ',
             points: [
-              '3 vai trò tích cực nổi bật của công nghệ: mang lại sự tiện nghi đáp ứng nhu cầu ăn ở, đi lại, học tập, giải trí; tăng năng suất và giải phóng sức lao động nặng nhọc; cải thiện chất lượng môi trường sống và bảo vệ sức khỏe.',
+              '3 vai trò tích cực nổi bật của công nghệ: mang lại sự tiện nghi đáp ứng nhu cầu ăn ở, đi lại, học tập, giải trí; tăng năng suất và giải phóng sức lao động nặng nhọc; góp phần giải quyết vấn đề môi trường (xe điện, máy lọc không khí, thiết bị xử lí rác, sản phẩm thân thiện môi trường) và bảo vệ sức khỏe.',
               '4 mặt trái cần nhận biết và phòng tránh: nước thải và chất thải công nghiệp chưa qua xử lí (như trong quy trình làm giấy) gây ô nhiễm môi trường; lệ thuộc thiết bị công nghệ làm giảm tư duy và sáng tạo; hạn chế giao tiếp trực tiếp giữa người với người; gây hại mắt/cột sống và nguy cơ mất an toàn thông tin cá nhân.'
             ],
             remember: 'Sử dụng công nghệ thông minh, điều độ để phát huy tiện ích và hạn chế các mặt trái về sức khỏe, môi trường, giao tiếp.'
@@ -304,7 +306,7 @@ export const knowledgeGrade5: Record<Subject, SubjectKnowledge> = {
               'Điện thoại cố định gồm ống nghe nói và bàn phím gắn dây cố định; điện thoại di động có loa, micro, màn hình cảm ứng, camera, cổng sạc, đèn pin... giúp liên lạc mọi lúc mọi nơi.',
               'Nhận biết 9 biểu tượng quen thuộc trên màn hình: pin yếu, chế độ máy bay, gọi điện, đang sạc pin, máy ảnh, danh bạ, kết nối Wi-Fi, cột sóng di động và kết thúc cuộc gọi.',
               '4 bước thực hiện cuộc gọi và 5 số khẩn cấp Việt Nam: 111 (Tổng đài bảo vệ trẻ em), 112 (Tìm kiếm cứu nạn), 113 (Công an), 114 (Cứu hỏa), 115 (Cấp cứu y tế).',
-              '4 lưu ý an toàn và 4 quy tắc giao tiếp: tuyệt đối không sử dụng điện thoại khi đang cắm sạc, không nghe gọi ở trạm xăng hoặc nơi trời sấm sét, bảo mật số/tin nhắn; khi nghe gọi cần chào hỏi, xưng danh lịch sự và nói năng nhỏ nhẹ, rõ ràng.'
+              '4 lưu ý an toàn và 4 quy tắc giao tiếp: tuyệt đối không sử dụng điện thoại khi đang cắm sạc, không nghe gọi ở trạm xăng hoặc nơi trời sấm sét, bảo mật số/tin nhắn; không cung cấp địa chỉ nhà, thông tin riêng tư hay nói với người lạ rằng em đang ở nhà một mình (cần lịch sự từ chối, kết thúc cuộc gọi và báo người lớn); khi nghe gọi cần chào hỏi, xưng danh lịch sự và nói năng nhỏ nhẹ, rõ ràng.'
             ],
             remember: 'Thuộc 5 số khẩn cấp (111–115), không dùng điện thoại khi đang sạc pin và luôn giao tiếp lịch sự qua điện thoại.'
           },

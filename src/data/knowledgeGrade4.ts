@@ -81,7 +81,7 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
             points: [
               'Di chuyển tệp/thư mục: dùng Home -> Move to -> Choose location (hoặc lệnh Cut Ctrl+X rồi Paste Ctrl+V) để chuyển đối tượng sang vị trí mới, tại vị trí cũ không còn.',
               'Sao chép tệp/thư mục: dùng Copy (Ctrl+C) rồi chuyển đến thư mục đích nhấn Paste (Ctrl+V) để tạo bản sao mới mà vẫn giữ nguyên bản gốc.',
-              'Các thao tác khác: Rename (hoặc nhấn F2) để đổi tên chính xác nội dung, Delete để xóa tệp/thư mục không còn dùng (tệp xóa có thể vào Recycle Bin; giữ Ctrl để chọn rời rạc hoặc giữ Shift để chọn nhiều tệp liên tiếp).',
+              'Các thao tác cơ bản khác: New folder (tạo thư mục mới), Rename (hoặc nhấn F2 để đổi tên chính xác nội dung), Delete (xóa tệp/thư mục không còn dùng — tệp xóa có thể vào Recycle Bin; giữ Ctrl để chọn rời rạc hoặc giữ Shift để chọn nhiều tệp liên tiếp).',
               '4 hậu quả khi thao tác nhầm: làm mất dữ liệu quan trọng nếu xóa nhầm; gây lỗi phần mềm hoặc treo hệ thống nếu xóa/di chuyển nhầm thư mục hệ thống (như Windows trong ổ C:); làm đảo lộn cây thư mục khó tìm kiếm; tạo nhiều bản sao thừa gây tốn dung lượng lưu trữ.'
             ],
             remember: 'Phân biệt rõ Di chuyển (Move/Cut) và Sao chép (Copy); tuyệt đối không tự ý xóa hoặc di chuyển thư mục hệ thống trong ổ C:.'
@@ -116,7 +116,7 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
             points: [
               'Để gõ được tiếng Việt có dấu cần mở phần mềm hỗ trợ gõ tiếng Việt như Unikey, Vietkey hoặc EVkey (chọn bảng mã Unicode và bật biểu tượng chữ V màu đỏ).',
               'Hai kiểu gõ tiếng Việt phổ biến: Kiểu Telex (aa=â, aw=ă, ee=ê, oo=ô, ow=ơ, uw=ư, dd=đ; dấu thanh: s=sắc, f=huyền, r=hỏi, x=ngã, j=nặng, z=xóa dấu) và Kiểu VNI (6=mũ, 8=trăng, 7=râu, 9=đ; dấu thanh: 1=sắc, 2=huyền, 3=hỏi, 4=ngã, 5=nặng, 0=xóa dấu).',
-              'Tạo bài trình chiếu trên PowerPoint: thêm trang mới (New Slide), nhập tiêu đề và nội dung tiếng Việt có dấu, chèn hình ảnh minh họa và lưu bài bằng File -> Save hoặc File -> Save As.'
+              'Tạo bài trình chiếu trên PowerPoint: trang chiếu đầu tiên thường là trang tiêu đề (chứa tên chủ đề và người thực hiện), các trang sau trình bày nội dung; thêm trang mới (New Slide), nhập tiếng Việt có dấu, chèn hình ảnh minh họa và lưu bài bằng File -> Save hoặc File -> Save As.'
             ],
             remember: 'Bật Unikey chế độ tiếng Việt (V) với bảng mã Unicode; nắm chắc quy tắc gõ chữ cái và dấu thanh theo Telex hoặc VNI.'
           },
@@ -136,7 +136,7 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
             points: [
               'Hiệu ứng chuyển trang chiếu giúp bài trình bày sinh động hơn khi chuyển từ trang này sang trang khác.',
               'Cách tạo hiệu ứng: chọn trang chiếu -> mở thẻ Transitions -> chọn một hiệu ứng trong nhóm Transition to This Slide (mỗi trang chiếu chỉ áp dụng được 1 kiểu hiệu ứng chuyển trang; chọn None để bỏ hiệu ứng).',
-              'Nút Effect Options cho phép chỉnh hướng hoặc cách chạy hiệu ứng chuyển trang; chọn nút Slide Show (biểu tượng chiếc ly) hoặc phím F5 để kiểm tra hiệu ứng khi trình chiếu.'
+              'Nút Effect Options cho phép chỉnh hướng hoặc cách chạy hiệu ứng chuyển trang; chọn nút Slide Show (biểu tượng chiếc ly) hoặc phím F5 để kiểm tra hiệu ứng. Nên chọn hiệu ứng nhẹ nhàng, thống nhất; không lạm dụng quá nhiều hiệu ứng mạnh, kì lạ liên tục vì gây rối mắt và mất tập trung.'
             ],
             remember: 'Mở thẻ Transitions để chọn hiệu ứng chuyển trang và dùng Effect Options để tùy chỉnh hướng chuyển động.'
           }
@@ -277,7 +277,7 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
               'Hoa hồng: thân và cành có gai, lá xanh mép có răng cưa, nhiều màu sắc, nở quanh năm dạng đơn hoặc chùm và có hương thơm.',
               'Hoa đào (thường trồng phổ biến ở miền Bắc với màu hồng, đỏ, trắng) và Hoa mai (phổ biến ở miền Nam với màu vàng rực rỡ) là hai loài hoa đặc trưng nở vào mùa xuân dịp Tết Nguyên đán.',
               'Hoa sen: sống dưới nước ở ao, đầm, hồ; lá to hình tròn, hoa màu hồng hoặc trắng nở vào mùa hè, nhị vàng thơm ngát.',
-              'Một số cây cảnh quen thuộc: cây xương rồng (thân mọng nước, lá biến thành gai thích nghi khô hạn), cây thiết mộc lan, cây sống đời (mọc mầm từ mép lá), cây sanh, cây cọ cảnh, cây trạng nguyên.'
+              'Một số cây cảnh quen thuộc: cây lưỡi hổ (lá dài mọc thẳng đứng, có vằn xanh và thường có viền vàng), cây lan ý (lá xanh, hoa màu trắng), cây xương rồng (thân mọng nước, lá biến thành gai thích nghi khô hạn), cây thiết mộc lan, cây sống đời (mọc mầm từ mép lá), cây sanh, cây cọ cảnh, cây trạng nguyên.'
             ],
             remember: 'Nhận biết đặc điểm thân, lá, màu sắc, môi trường sống và mùa nở của hoa hồng, đào, mai, sen và các cây cảnh phổ biến.'
           },
@@ -297,7 +297,7 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
             points: [
               'Với hạt giống có vỏ dày, cứng: trước khi gieo nên xử lí bằng cách ngâm hạt trong nước ấm (pha theo tỉ lệ 2 phần nước sôi : 3 phần nước lạnh) khoảng 2–5 giờ để kích thích hạt nhanh nảy mầm.',
               '4 bước gieo hạt trong chậu: (1) Chuẩn bị hạt giống, chậu, giá thể và dụng cụ -> (2) Cho giá thể vào chậu sao cho bề mặt giá thể cách miệng chậu khoảng 2–5 cm -> (3) Gieo hạt rải đều lên mặt giá thể rồi phủ một lớp giá thể mỏng vừa kín hạt -> (4) Tưới nước nhẹ dạng phun sương giữ ẩm vừa đủ vào sáng sớm hoặc chiều mát.',
-              'Đặt chậu ở nơi râm mát, thoáng gió sau khi gieo để hạt nảy mầm tốt nhất.'
+              'Đặt chậu ở nơi thoáng mát, có ánh sáng nhẹ sau khi gieo để hạt nảy mầm tốt nhất; không đặt chậu mới gieo dưới ánh nắng gay gắt vì nước bốc hơi nhanh làm khô giá thể, hạt khó nảy mầm.'
             ],
             remember: 'Ngâm hạt vỏ cứng trong nước ấm (2 sôi : 3 lạnh) từ 2–5 giờ; gieo phủ lớp giá thể mỏng và tưới phun sương nhẹ.'
           },

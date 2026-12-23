@@ -1317,6 +1317,71 @@ export const questionsGrade5: Record<Subject, Question[]> = {
       question: 'Nhận định: Trước khi kéo ghép khối lệnh Scratch cho một trò chơi hoàn chỉnh, việc lập kịch bản (xác định nhân vật, bối cảnh, hoạt động) giúp lập trình nhanh và ít lỗi hơn. ĐÚNG hay SAI?',
       correct: true,
       explanation: 'Đúng! Lập kịch bản rõ ràng là bước chuẩn bị quan trọng giúp biến ý tưởng thành chương trình chạy đúng.'
+    },
+    {
+      id: 5197,
+      semester: 1,
+      lesson: 'Bài 1: Em có thể làm gì với máy tính?',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Ý kiến nào giải thích đúng nhất về vai trò của máy tính đối với con người?',
+      options: [
+        'Máy tính có thể suy nghĩ và thay thế hoàn toàn con người trong mọi công việc',
+        'Máy tính hỗ trợ con người học tập, giải trí, làm việc và tạo sản phẩm số nhanh chóng, hiệu quả',
+        'Máy tính chỉ dùng để chơi trò chơi và xem phim',
+        'Khi dùng máy tính, học sinh không cần suy nghĩ hay rèn luyện kĩ năng khác'
+      ],
+      correct: 1,
+      explanation: 'Máy tính là công cụ hỗ trợ đắc lực nhưng không thể suy nghĩ hay thay thế hoàn toàn con người; ta cần kiểm tra và chọn lọc kết quả.'
+    },
+    {
+      id: 5198,
+      semester: 1,
+      lesson: 'Bài 2: Tìm kiếm thông tin trên website',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Muốn tìm các bài viết theo từng nhóm nội dung như Học đường, Giải trí, Thể thao trên một website, em nên sử dụng thành phần nào?',
+      options: [
+        'Thanh địa chỉ trình duyệt',
+        'Nút quay lại',
+        'Danh mục các chủ đề của website',
+        'Nút đóng cửa sổ'
+      ],
+      correct: 2,
+      explanation: 'Danh mục chủ đề của website sắp xếp bài viết theo từng nhóm nội dung giúp người xem tìm nhanh lĩnh vực mình cần.'
+    },
+    {
+      id: 5199,
+      semester: 1,
+      lesson: 'Bài 4: Cây thư mục',
+      difficulty: 'medium',
+      type: 'text',
+      question: 'Trong ổ đĩa D: có thư mục HocTap; bên trong HocTap có thư mục con TinHoc; trong TinHoc có tệp BaiKiemTra.docx. Hãy viết đường dẫn chính xác dẫn đến tệp BaiKiemTra.docx.',
+      correct: 'D:\\HocTap\\TinHoc\\BaiKiemTra.docx',
+      acceptedAnswers: ['D:\\HocTap\\TinHoc\\BaiKiemTra.docx', 'd:\\hoctap\\tinhoc\\baikiemtra.docx'],
+      explanation: 'Đường dẫn ghi theo thứ tự từ ổ đĩa/thư mục gốc đến thư mục con và tên tệp, ngăn cách bằng dấu gạch chéo ngược (\\): D:\\HocTap\\TinHoc\\BaiKiemTra.docx.'
+    },
+    {
+      id: 5200,
+      semester: 1,
+      lesson: 'Bài 4: Cây thư mục',
+      difficulty: 'medium',
+      type: 'match',
+      question: 'Hãy nối thành phần/tên tệp ở cột trái với mô tả tương ứng ở cột phải.',
+      leftItems: [
+        'Ổ đĩa D:',
+        'Thu-vien-anh',
+        'BaiHat.mp3',
+        'BuoiHoc.docx'
+      ],
+      rightItems: [
+        'Tệp văn bản',
+        'Thư mục gốc chứa các thư mục con và tệp',
+        'Thư mục lưu trữ các tệp hoặc thư mục con khác',
+        'Tệp âm thanh'
+      ],
+      correct: { 0: 1, 1: 2, 2: 3, 3: 0 },
+      explanation: 'D: là ổ đĩa (thư mục gốc); Thu-vien-anh là thư mục; BaiHat.mp3 là tệp âm thanh (.mp3); BuoiHoc.docx là tệp văn bản (.docx).'
     }
   ],
   congnghe: [
@@ -2085,6 +2150,65 @@ export const questionsGrade5: Record<Subject, Question[]> = {
       ],
       correct: 0,
       explanation: 'Giao tiếp lịch sự (chào hỏi, xưng danh, nói rõ ràng) và tuân thủ an toàn điện là văn hóa sử dụng điện thoại.'
+    },
+    {
+      id: 5253,
+      semester: 1,
+      lesson: 'Bài 1: Vai trò của công nghệ',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Nhóm sản phẩm công nghệ nào dưới đây góp phần xử lí hoặc hạn chế vấn đề ô nhiễm môi trường?',
+      options: [
+        'Xe điện, máy lọc không khí, thiết bị xử lí rác',
+        'Túi ni-lông dùng một lần và ống hút nhựa',
+        'Bếp than tổ ong và ống xả khói đen',
+        'Thuốc trừ sâu hóa học đổ thẳng ra ao hồ'
+      ],
+      correct: 0,
+      explanation: 'Các sản phẩm công nghệ thân thiện môi trường như xe điện, máy lọc không khí và thiết bị xử lí rác giúp bảo vệ môi trường sống.'
+    },
+    {
+      id: 5254,
+      semester: 1,
+      lesson: 'Bài 3: Tìm hiểu thiết kế',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Muốn tạo ra một sản phẩm công nghệ mới, ta cần bắt đầu từ việc nào?',
+      options: [
+        'Bán sản phẩm ra thị trường',
+        'Thiết kế sản phẩm',
+        'Cất sản phẩm vào kho',
+        'Vứt bỏ bản nháp'
+      ],
+      correct: 1,
+      explanation: 'Thiết kế là khâu khởi đầu trong vòng đời tạo ra sản phẩm công nghệ (Thiết kế -> Sản xuất -> Sử dụng -> Bảo dưỡng).'
+    },
+    {
+      id: 5255,
+      semester: 1,
+      lesson: 'Bài 5: Sử dụng điện thoại',
+      difficulty: 'easy',
+      type: 'mcq',
+      question: 'Khi ở nhà một mình mà có người lạ gọi điện hỏi địa chỉ nhà và hỏi bố mẹ có nhà không, em nên làm gì?',
+      questionVisual: 'phone',
+      options: [
+        'Cung cấp ngay địa chỉ nhà cho người lạ',
+        'Nói thật rằng mình đang ở nhà một mình',
+        'Lịch sự từ chối, không cung cấp thông tin riêng tư, kết thúc cuộc gọi và báo ngay cho bố mẹ/người lớn',
+        'Hẹn người lạ đến nhà tặng quà'
+      ],
+      correct: 2,
+      explanation: 'Tuyệt đối không cung cấp địa chỉ nhà, thông tin cá nhân hay nói đang ở nhà một mình cho người lạ qua điện thoại để giữ an toàn.'
+    },
+    {
+      id: 5256,
+      semester: 1,
+      lesson: 'Bài 1: Vai trò của công nghệ',
+      difficulty: 'easy',
+      type: 'tf',
+      question: 'Nhận định: Lạm dụng điện thoại, máy tính trong thời gian dài không gây ảnh hưởng đến sức khỏe và thị lực. ĐÚNG hay SAI?',
+      correct: false,
+      explanation: 'Sai! Lạm dụng điện thoại, máy tính làm mỏi mắt, giảm thị lực (cận thị), đau mỏi cột sống và ảnh hưởng việc học tập, giao tiếp.'
     }
   ]
 };

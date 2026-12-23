@@ -25,7 +25,7 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
             points: [
               'Thông tin là những điều em biết được từ xung quanh; con người thu nhận thông tin qua các giác quan (thị giác, thính giác, xúc giác, khứu giác, vị giác).',
               'Ba dạng thông tin thường gặp trong đời sống: dạng chữ (văn bản, bảng biển), dạng hình ảnh (biển báo, tranh ảnh, đèn tín hiệu) và dạng âm thanh (tiếng trống trường, còi xe, lời giảng).',
-              'Từ thông tin thu nhận được, sau khi suy nghĩ, con người đưa ra quyết định hành động phù hợp (ví dụ: nghe tiếng trống trường thì vào lớp, thấy đèn đỏ thì dừng lại, nghe dự báo mưa thì mang áo mưa).'
+              'Từ thông tin thu nhận được, sau khi suy nghĩ, con người đưa ra quyết định hành động phù hợp (ví dụ: nghe tiếng trống trường thì vào lớp, nghe tiếng còi xe cứu hỏa phía sau thì đi sát vào lề đường phải để nhường đường, thấy đèn đỏ thì dừng lại, nghe dự báo mưa thì mang áo mưa).'
             ],
             remember: 'Thông tin gồm 3 dạng chính (chữ, hình ảnh, âm thanh); thu nhận thông tin đúng giúp con người đưa ra quyết định an toàn và hợp lí.'
           },
@@ -100,7 +100,7 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
             id: 'th3-b7',
             title: 'Bài 7: Sắp xếp để dễ tìm',
             points: [
-              'Sắp xếp là việc phân loại đồ vật hay thông tin vào từng nhóm sao cho các thành phần trong cùng một nhóm có chung một đặc điểm (ví dụ: tủ quần áo chia theo ngăn áo/quần/tất; giá sách chia theo Sách giáo khoa, Truyện-thơ, Vở viết; phân loại con vật sống dưới nước/trên cạn; phân loại rau-củ-quả).',
+              'Sắp xếp là việc phân loại đồ vật hay thông tin vào từng nhóm sao cho các thành phần trong cùng một nhóm có chung một đặc điểm (ví dụ: tủ quần áo chia theo ngăn áo/quần/tất; góc học tập chia 3 ngăn: ngăn sách giáo khoa và vở viết, ngăn truyện/thơ, ngăn đồ dùng bút và thước; phân loại con vật sống dưới nước/trên cạn; phân loại rau-củ-quả).',
               'Một tập đồ vật có thể được sắp xếp theo nhiều cách khác nhau tùy vào quy tắc đặt ra, nhưng khi đã thống nhất quy tắc thì mọi thành viên đều dễ lấy và cất đúng chỗ.',
               'Sắp xếp hợp lí, gọn gàng giúp việc quản lí dễ dàng và tìm kiếm thông tin, đồ vật nhanh chóng hơn rất nhiều so với để lộn xộn.'
             ],
@@ -252,8 +252,8 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
             id: 'cn3-b1',
             title: 'Bài 1: Tự nhiên và công nghệ',
             points: [
-              'Đối tượng tự nhiên là những sự vật có sẵn trong tự nhiên như đất, đá, nước, không khí, cây cối, động vật...',
-              'Sản phẩm công nghệ là những vật dụng do con người tạo ra nhằm phục vụ cuộc sống, học tập và lao động (đèn học, quạt điện, ti vi, tủ lạnh, nón lá, bàn ghế...).',
+              'Đối tượng tự nhiên là những sự vật có sẵn trong tự nhiên như đất, đá, nước, không khí, cây cối (ví dụ: cây bàng), động vật...',
+              'Sản phẩm công nghệ là những vật dụng do con người tạo ra nhằm phục vụ cuộc sống, học tập và lao động (đèn học, quạt điện, nồi cơm điện, ti vi, tủ lạnh, nón lá, bàn ghế...).',
               'Một sản phẩm công nghệ thường được chế tạo từ các vật liệu tự nhiên hoặc nhân tạo; em cần giữ gìn sạch sẽ, sử dụng đúng cách để sản phẩm bền đẹp.'
             ],
             remember: 'Đối tượng tự nhiên có sẵn trong tự nhiên; sản phẩm công nghệ do con người tạo ra để phục vụ đời sống.'
@@ -284,9 +284,9 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
             id: 'cn3-b4',
             title: 'Bài 4: Sử dụng máy thu thanh (Ra-đi-ô)',
             points: [
-              'Đài phát thanh sản xuất chương trình và phát tín hiệu qua ăng-ten truyền trong không gian; máy thu thanh (ra-đi-ô) thu tín hiệu đó và phát ra loa để nghe tin tức, thời sự, ca nhạc, kể chuyện.',
+              'Đài phát thanh sản xuất chương trình và phát tín hiệu qua ăng-ten truyền trong không gian; máy thu thanh (ra-đi-ô) thu tín hiệu đó và phát ra loa để nghe tin tức, thời sự, ca nhạc thiếu nhi, kể chuyện.',
               'Đài Tiếng nói Việt Nam (VOV) thành lập tháng 9/1945; một số kênh quen thuộc: VOV1 Thời sự (FM 100 MHz), VOV2 Văn hóa - Xã hội (AM 580 kHz), VOV Giao thông (FM 91 MHz).',
-              '4 bước sử dụng ra-đi-ô: Bật công tắc nguồn (ON/OFF) -> Vặn nút Volume điều chỉnh âm lượng vừa nghe -> Chọn băng tần AM hoặc FM rồi xoay nút TUNING dò đúng kênh phát -> Tắt nguồn sau khi nghe.',
+              '4 bước sử dụng ra-đi-ô: Bật công tắc nguồn (ON/OFF) -> Vặn nút Volume điều chỉnh âm lượng vừa nghe (không vặn quá to) -> Chọn băng tần AM hoặc FM rồi xoay nút TUNING để dò/chọn kênh phát thanh (không phải núm chỉnh âm lượng) -> Tắt nguồn sau khi nghe.',
               'Cách khắc phục khi nghe bị ù rè: kéo dài ăng-ten, đổi hướng ăng-ten hoặc di chuyển máy đến vị trí thoáng hơn; điều chỉnh âm lượng vừa đủ tránh làm phiền xung quanh.'
             ],
             remember: 'Máy thu thanh chỉ truyền âm thanh; dùng Volume chỉnh to nhỏ và Tuning để dò đúng tần số đài.'
@@ -306,7 +306,7 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
             id: 'cn3-b6',
             title: 'Bài 6: An toàn với môi trường công nghệ trong gia đình',
             points: [
-              'Nhận biết nguy cơ mất an toàn trong nhà: thiết bị rò điện (bình nóng lạnh, ổ cắm hở), bình ga gần nguồn lửa, hơi nước sôi từ ấm/nồi áp suất, mảnh thủy tinh vỡ, dao kéo sắc nhọn.',
+              'Nhận biết nguy cơ mất an toàn trong nhà: phòng tránh bỏng (không để bàn là đang nóng gần người, không để lửa gần bình ga, không với tay lấy phích nước nóng trên cao) và phòng tránh điện giật (không chọc đồ vật vào ổ điện, không chạm dây điện bị hở, không tự ý sửa chữa thiết bị điện khi không có người lớn hướng dẫn), mảnh thủy tinh vỡ, dao kéo sắc nhọn.',
               '3 biển cảnh báo hình tam giác nền vàng viền đỏ thường gặp: Cảnh báo có điện (tia sét), Cảnh báo vật sắc nhọn, Cảnh báo chất dễ cháy nổ (khí ga).',
               'Sử dụng thiết bị tiết kiệm và an toàn: không cắm nhiều thiết bị công suất lớn chung một ổ điện; đóng kín cửa tủ lạnh ngay sau khi lấy đồ; để điều hòa ở mức 26–28°C; không dùng điện thoại nơi thiếu sáng quá lâu.',
               'Xử lí sự cố khẩn cấp: Gặp cháy/khói -> hô lớn báo động, dùng khăn ẩm che mũi miệng, cúi khom thoát ra ngoài và gọi 114; Người bị điện giật -> ngắt cầu dao/aptomat nguồn điện (tuyệt đối không chạm tay trần vào nạn nhân), gọi cấp cứu 115; Bỏng nhẹ -> ngâm rửa dưới vòi nước sạch nguội rồi băng gạc.'
