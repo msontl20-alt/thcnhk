@@ -232,7 +232,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3118,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính',
       difficulty: 'easy',
       type: 'mcq',
@@ -248,7 +248,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3119,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính',
       difficulty: 'medium',
       type: 'tf',
@@ -258,7 +258,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3120,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính',
       difficulty: 'hard',
       type: 'mcq',
@@ -269,7 +269,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3121,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9: Thực hành với tệp và thư mục trong máy tính',
       difficulty: 'medium',
       type: 'mcq',
@@ -285,7 +285,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3122,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9: Thực hành với tệp và thư mục trong máy tính',
       difficulty: 'easy',
       type: 'mcq',
@@ -296,7 +296,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3123,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 10: Bảo vệ thông tin khi dùng máy tính',
       difficulty: 'easy',
       type: 'tf',
@@ -306,7 +306,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3124,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 10: Bảo vệ thông tin khi dùng máy tính',
       difficulty: 'hard',
       type: 'tf',
@@ -827,7 +827,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3163,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính',
       difficulty: 'medium',
       type: 'mcq',
@@ -844,7 +844,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3164,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính',
       difficulty: 'medium',
       type: 'match',
@@ -860,7 +860,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3165,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9: Thực hành với tệp và thư mục trong máy tính',
       difficulty: 'easy',
       type: 'mcq',
@@ -877,7 +877,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3166,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9: Thực hành với tệp và thư mục trong máy tính',
       difficulty: 'easy',
       type: 'match',
@@ -889,7 +889,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3167,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9: Thực hành với tệp và thư mục trong máy tính',
       difficulty: 'medium',
       type: 'tf',
@@ -899,7 +899,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3168,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 10: Bảo vệ thông tin khi dùng máy tính',
       difficulty: 'easy',
       type: 'mcq',
@@ -915,7 +915,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3169,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 10: Bảo vệ thông tin khi dùng máy tính',
       difficulty: 'easy',
       type: 'tf',
@@ -925,7 +925,7 @@ export const questionsGrade3: Record<Subject, Question[]> = {
     },
     {
       id: 3170,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 10: Bảo vệ thông tin khi dùng máy tính',
       difficulty: 'medium',
       type: 'mcq',

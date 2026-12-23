@@ -106,9 +106,9 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
         ]
       },
       {
-        id: 'th4-cd5',
-        semester: 2,
-        title: 'Chủ đề 5: Ứng dụng tin học (Bài 7 – 12B)',
+        id: 'th4-cd5-hk1',
+        semester: 1,
+        title: 'Chủ đề 5: Ứng dụng tin học — Trình chiếu (Bài 7 – 9)',
         lessons: [
           {
             id: 'th4-b7',
@@ -139,7 +139,14 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
               'Nút Effect Options cho phép chỉnh hướng hoặc cách chạy hiệu ứng chuyển trang; chọn nút Slide Show (biểu tượng chiếc ly) hoặc phím F5 để kiểm tra hiệu ứng khi trình chiếu.'
             ],
             remember: 'Mở thẻ Transitions để chọn hiệu ứng chuyển trang và dùng Effect Options để tùy chỉnh hướng chuyển động.'
-          },
+          }
+        ]
+      },
+      {
+        id: 'th4-cd5',
+        semester: 2,
+        title: 'Chủ đề 5: Ứng dụng tin học — Soạn thảo & Đa phương tiện (Bài 10 – 12B)',
+        lessons: [
           {
             id: 'th4-b10',
             title: 'Bài 10: Phần mềm soạn thảo văn bản',
@@ -250,7 +257,7 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
       {
         id: 'cn4-p1',
         semester: 1,
-        title: 'Phần 1: Công nghệ và đời sống — Hoa và cây cảnh (Bài 1 – 6)',
+        title: 'Phần 1: Công nghệ và đời sống — Hoa và cây cảnh (Bài 1 – 5)',
         lessons: [
           {
             id: 'cn4-b1',
@@ -303,7 +310,14 @@ export const knowledgeGrade4: Record<Subject, SubjectKnowledge> = {
               'Sau khi trồng cần đặt chậu ở nơi râm mát vài ngày đầu để cây nhanh hồi sức trước khi đưa ra vị trí có ánh sáng phù hợp.'
             ],
             remember: 'Luôn che lỗ thoát nước bằng lưới hoặc sỏi to hơn lỗ và để mặt giá thể cách miệng chậu 2–5 cm khi trồng.'
-          },
+          }
+        ]
+      },
+      {
+        id: 'cn4-p1-hk2',
+        semester: 2,
+        title: 'Phần 1: Công nghệ và đời sống — Chăm sóc hoa, cây cảnh (Bài 6)',
+        lessons: [
           {
             id: 'cn4-b6',
             title: 'Bài 6: Chăm sóc hoa, cây cảnh trong chậu',

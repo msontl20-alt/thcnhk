@@ -190,7 +190,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     // HK2: Chủ đề 5 (Bài 7 - 12B) & Chủ đề 6 (Bài 13 - 16)
     {
       id: 4114,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 7: Tạo bài trình chiếu',
       difficulty: 'medium',
       type: 'mcq',
@@ -201,7 +201,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4115,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 7: Tạo bài trình chiếu',
       difficulty: 'easy',
       type: 'text',
@@ -212,7 +212,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4116,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 8: Định dạng văn bản trên trang chiếu',
       difficulty: 'easy',
       type: 'mcq',
@@ -223,7 +223,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4117,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 8: Định dạng văn bản trên trang chiếu',
       difficulty: 'medium',
       type: 'mcq',
@@ -239,7 +239,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4118,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 9: Hiệu ứng chuyển trang chiếu',
       difficulty: 'medium',
       type: 'mcq',
@@ -251,7 +251,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4119,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 9: Hiệu ứng chuyển trang chiếu',
       difficulty: 'hard',
       type: 'tf',
@@ -261,7 +261,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4120,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 9: Hiệu ứng chuyển trang chiếu',
       difficulty: 'easy',
       type: 'mcq',
@@ -719,7 +719,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4155,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 7: Tạo bài trình chiếu',
       difficulty: 'easy',
       type: 'mcq',
@@ -735,7 +735,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4156,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 7: Tạo bài trình chiếu',
       difficulty: 'medium',
       type: 'match',
@@ -747,7 +747,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4157,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 7: Tạo bài trình chiếu',
       difficulty: 'medium',
       type: 'mcq',
@@ -758,7 +758,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4158,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 8: Định dạng văn bản trên trang chiếu',
       difficulty: 'easy',
       type: 'mcq',
@@ -770,7 +770,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4159,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 8: Định dạng văn bản trên trang chiếu',
       difficulty: 'medium',
       type: 'mcq',
@@ -787,7 +787,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4160,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 8: Định dạng văn bản trên trang chiếu',
       difficulty: 'medium',
       type: 'text',
@@ -798,7 +798,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4161,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 9: Hiệu ứng chuyển trang chiếu',
       difficulty: 'medium',
       type: 'mcq',
@@ -810,7 +810,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4162,
-      semester: 2,
+      semester: 1,
       lesson: 'Bài 9: Hiệu ứng chuyển trang chiếu',
       difficulty: 'easy',
       type: 'mcq',
@@ -1335,7 +1335,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4213,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Chăm sóc hoa, cây cảnh trong chậu',
       difficulty: 'medium',
       type: 'mcq',
@@ -1351,7 +1351,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4214,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Chăm sóc hoa, cây cảnh trong chậu',
       difficulty: 'easy',
       type: 'tf',
@@ -1686,7 +1686,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4238,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Chăm sóc hoa, cây cảnh trong chậu',
       difficulty: 'medium',
       type: 'mcq',
@@ -1702,7 +1702,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4239,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Chăm sóc hoa, cây cảnh trong chậu',
       difficulty: 'hard',
       type: 'mcq',
@@ -1864,7 +1864,7 @@ export const questionsGrade4: Record<Subject, Question[]> = {
     },
     {
       id: 4251,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Chăm sóc hoa, cây cảnh trong chậu',
       difficulty: 'medium',
       type: 'mcq',

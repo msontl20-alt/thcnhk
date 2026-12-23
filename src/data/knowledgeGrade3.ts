@@ -94,7 +94,7 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
       {
         id: 'th3-cd3',
         semester: 1,
-        title: 'Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin (Bài 7 – 9)',
+        title: 'Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin (Bài 7)',
         lessons: [
           {
             id: 'th3-b7',
@@ -105,7 +105,14 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
               'Sắp xếp hợp lí, gọn gàng giúp việc quản lí dễ dàng và tìm kiếm thông tin, đồ vật nhanh chóng hơn rất nhiều so với để lộn xộn.'
             ],
             remember: 'Phân loại và sắp xếp theo các nhóm có đặc điểm chung giúp quản lí khoa học và tìm kiếm nhanh chóng.'
-          },
+          }
+        ]
+      },
+      {
+        id: 'th3-cd3-hk2',
+        semester: 2,
+        title: 'Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin (Bài 8 – 9)',
+        lessons: [
           {
             id: 'th3-b8',
             title: 'Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính',
@@ -131,7 +138,7 @@ export const knowledgeGrade3: Record<Subject, SubjectKnowledge> = {
       },
       {
         id: 'th3-cd4',
-        semester: 1,
+        semester: 2,
         title: 'Chủ đề 4: Đạo đức, pháp luật và văn hóa trong môi trường số (Bài 10)',
         lessons: [
           {

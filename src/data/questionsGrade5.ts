@@ -170,7 +170,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5113,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8B: Làm sản phẩm thủ công theo video hướng dẫn',
       difficulty: 'easy',
       type: 'mcq',
@@ -181,7 +181,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5114,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8B: Làm sản phẩm thủ công theo video hướng dẫn',
       difficulty: 'easy',
       type: 'mcq',
@@ -902,7 +902,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5166,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9A: Sử dụng phần mềm đồ họa tạo sản phẩm số',
       difficulty: 'easy',
       type: 'mcq',
@@ -919,7 +919,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5167,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9A: Sử dụng phần mềm đồ họa tạo sản phẩm số',
       difficulty: 'medium',
       type: 'mcq',
@@ -931,7 +931,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5168,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9A: Sử dụng phần mềm đồ họa tạo sản phẩm số',
       difficulty: 'hard',
       type: 'mcq',
@@ -948,7 +948,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5169,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9A: Sử dụng phần mềm đồ họa tạo sản phẩm số',
       difficulty: 'easy',
       type: 'tf',
@@ -959,7 +959,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5170,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9A: Sử dụng phần mềm đồ họa tạo sản phẩm số',
       difficulty: 'medium',
       type: 'mcq',
@@ -971,7 +971,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5171,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8B: Làm sản phẩm thủ công theo video hướng dẫn',
       difficulty: 'medium',
       type: 'mcq',
@@ -987,7 +987,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5172,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8B: Làm sản phẩm thủ công theo video hướng dẫn',
       difficulty: 'easy',
       type: 'tf',
@@ -997,7 +997,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5173,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 8B: Làm sản phẩm thủ công theo video hướng dẫn',
       difficulty: 'medium',
       type: 'mcq',
@@ -1013,7 +1013,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5174,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9B: Thực hành tạo đồ dùng gia đình theo video hướng dẫn',
       difficulty: 'medium',
       type: 'mcq',
@@ -1029,7 +1029,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5175,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9B: Thực hành tạo đồ dùng gia đình theo video hướng dẫn',
       difficulty: 'medium',
       type: 'mcq',
@@ -1045,7 +1045,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5176,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9B: Thực hành tạo đồ dùng gia đình theo video hướng dẫn',
       difficulty: 'easy',
       type: 'tf',
@@ -1055,7 +1055,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5177,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9B: Thực hành tạo đồ dùng gia đình theo video hướng dẫn',
       difficulty: 'easy',
       type: 'mcq',
@@ -1072,7 +1072,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5178,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 9B: Thực hành tạo đồ dùng gia đình theo video hướng dẫn',
       difficulty: 'easy',
       type: 'text',
@@ -1498,7 +1498,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5213,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Sử dụng tủ lạnh',
       difficulty: 'medium',
       type: 'mcq',
@@ -1510,7 +1510,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5214,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Sử dụng tủ lạnh',
       difficulty: 'medium',
       type: 'mcq',
@@ -1527,7 +1527,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5215,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Sử dụng tủ lạnh',
       difficulty: 'easy',
       type: 'mcq',
@@ -1802,7 +1802,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5233,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Sử dụng tủ lạnh',
       difficulty: 'hard',
       type: 'mcq',
@@ -1819,7 +1819,7 @@ export const questionsGrade5: Record<Subject, Question[]> = {
     },
     {
       id: 5234,
-      semester: 1,
+      semester: 2,
       lesson: 'Bài 6: Sử dụng tủ lạnh',
       difficulty: 'medium',
       type: 'mcq',
