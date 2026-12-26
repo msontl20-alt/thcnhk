@@ -3,6 +3,7 @@ import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, ClipboardCheck, Lightbulb,
 import { motion, AnimatePresence } from 'motion/react';
 import type { Grade, Question, SemesterFilter, Subject, SubjectKnowledge } from '../types/curriculum';
 import { getLessonKey, getQuestionsForLesson } from '../utils/lessonMatch';
+import { SHOW_ONLY_SEMESTER_1 } from '../config';
 
 interface KnowledgeViewProps {
   grade: Grade;
@@ -52,8 +53,8 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({
   });
 
   useEffect(() => {
-    const visibleTopics = knowledge.topics.filter(
-      (topic) => semesterFilter === 'all' || topic.semester === semesterFilter
+    const visibleTopics = knowledge.topics.filter((topic) =>
+      SHOW_ONLY_SEMESTER_1 ? topic.semester === 1 : semesterFilter === 'all' || topic.semester === semesterFilter
     );
     const next: Record<string, boolean> = {};
     visibleTopics.forEach((t, idx) => {
@@ -82,7 +83,9 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredTopics = knowledge.topics
-    .filter((topic) => semesterFilter === 'all' || topic.semester === semesterFilter)
+    .filter((topic) =>
+      SHOW_ONLY_SEMESTER_1 ? topic.semester === 1 : semesterFilter === 'all' || topic.semester === semesterFilter
+    )
     .map((topic) => {
       if (!normalizedQuery) return topic;
       const matchedLessons = topic.lessons.filter(
@@ -166,12 +169,16 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({
               <span aria-hidden="true">·</span>
               <span className={accentText}>{subjectTitle}</span>
               <span aria-hidden="true">·</span>
-              <span>Chương trình cả năm</span>
+              <span>{SHOW_ONLY_SEMESTER_1 ? 'Chương trình Học kì 1' : 'Chương trình cả năm'}</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
               {knowledge.bookTitle}
             </h2>
-            <p className="text-slate-600 text-base leading-relaxed">{knowledge.summary}</p>
+            <p className="text-slate-600 text-base leading-relaxed">
+              {SHOW_ONLY_SEMESTER_1
+                ? 'Tổng hợp kiến thức trọng tâm và phần ghi nhớ Học kì 1 theo sách giáo khoa Kết nối tri thức với cuộc sống.'
+                : knowledge.summary}
+            </p>
           </div>
           <div className="flex items-center gap-3 bg-indigo-50/70 border border-indigo-100 rounded-2xl px-5 py-4 shrink-0">
             <BookOpen className="text-indigo-600" size={28} />
@@ -192,27 +199,29 @@ export const KnowledgeView: React.FC<KnowledgeViewProps> = ({
 
         {/* Controls: Semester Segmented Filter + Search */}
         <div className="mt-6 pt-6 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="inline-flex items-center p-1 bg-slate-100 rounded-xl self-start">
-            {(
-              [
-                { value: 'all', label: 'Cả năm' },
-                { value: 1, label: 'Học kì 1' },
-                { value: 2, label: 'Học kì 2' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.value}
-                onClick={() => onChangeSemester(tab.value)}
-                className={`px-4 py-2 text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  semesterFilter === tab.value
-                    ? 'bg-white text-indigo-800 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          {!SHOW_ONLY_SEMESTER_1 && (
+            <div className="inline-flex items-center p-1 bg-slate-100 rounded-xl self-start">
+              {(
+                [
+                  { value: 'all', label: 'Cả năm' },
+                  { value: 1, label: 'Học kì 1' },
+                  { value: 2, label: 'Học kì 2' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.value}
+                  onClick={() => onChangeSemester(tab.value)}
+                  className={`px-4 py-2 text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                    semesterFilter === tab.value
+                      ? 'bg-white text-indigo-800 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-3 flex-1 lg:justify-end">
             <div className="relative flex-1 min-w-[220px] max-w-sm">

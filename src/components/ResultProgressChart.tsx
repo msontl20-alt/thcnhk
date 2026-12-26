@@ -14,6 +14,7 @@ import type { Grade, Subject } from '../types/curriculum';
 
 export interface QuizAttemptRecord {
   id: string;
+  studentName?: string;
   grade: Grade;
   subject: Subject;
   score: number;
@@ -32,6 +33,7 @@ type ChartMetric = 'score' | 'time';
 
 interface ChartDatum {
   name: string;
+  studentName?: string;
   score: number;
   total: number;
   avgTime: number;
@@ -63,7 +65,7 @@ const CustomChartTooltip: React.FC<CustomTooltipProps> = ({ active, payload, met
         {item.name} {item.isCurrent ? '(Lượt này)' : ''}
       </div>
       <div className="text-xs text-slate-500 mb-1.5">
-        Lớp {item.grade} · {item.subjectLabel}
+        {item.studentName ? `${item.studentName} · ` : ''}Lớp {item.grade} · {item.subjectLabel}
       </div>
       {metric === 'score' ? (
         <div className="font-bold text-indigo-700">
@@ -91,6 +93,7 @@ export const ResultProgressChart: React.FC<ResultProgressChartProps> = ({
     const isCurrent = attempt.id === currentAttemptId;
     return {
       name: isCurrent ? 'Lượt này' : `Lần ${index + 1}`,
+      studentName: attempt.studentName,
       score: attempt.score,
       total: attempt.total,
       avgTime: Number(attempt.avgTime.toFixed(1)),

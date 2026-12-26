@@ -31,6 +31,7 @@ import {
   Lightbulb,
   Maximize2,
   Minimize2,
+  User,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -42,10 +43,35 @@ import { ResultProgressChart, type QuizAttemptRecord } from './components/Result
 import { Badges } from './components/Badges';
 import { sounds } from './utils/audio';
 import { getQuestionsForLesson } from './utils/lessonMatch';
+import { SHOW_ONLY_SEMESTER_1 } from './config';
 import type { Difficulty, Grade, Question, SemesterFilter, Subject } from './types/curriculum';
 
 const RECENT_ATTEMPTS_KEY = 'kntt_recent_quiz_attempts';
 const INCORRECT_QUESTIONS_KEY = 'kntt_incorrect_questions';
+const STUDENT_PROFILE_KEY = 'kntt_student_profile';
+
+interface StudentProfile {
+  name: string;
+  grade: Grade;
+}
+
+const loadSavedProfile = (): StudentProfile | null => {
+  try {
+    const saved = window.localStorage.getItem(STUDENT_PROFILE_KEY);
+    if (!saved) return null;
+    const parsed = JSON.parse(saved) as Partial<StudentProfile>;
+    if (
+      typeof parsed?.name === 'string' &&
+      parsed.name.trim().length > 0 &&
+      (parsed.grade === 3 || parsed.grade === 4 || parsed.grade === 5)
+    ) {
+      return { name: parsed.name.trim(), grade: parsed.grade };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+};
 
 const matchColors = [
   'bg-pink-100 border-pink-400 text-pink-800',
@@ -139,14 +165,18 @@ const formatAnswerDuration = (seconds?: number): string => {
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('home');
-  const [selectedGrade, setSelectedGrade] = useState<Grade | null>(null);
+  const [selectedGrade, setSelectedGrade] = useState<Grade | null>(() => loadSavedProfile()?.grade ?? null);
+  const [studentName, setStudentName] = useState<string>(() => loadSavedProfile()?.name ?? '');
+  const [nameInput, setNameInput] = useState<string>(() => loadSavedProfile()?.name ?? '');
+  const [draftGrade, setDraftGrade] = useState<Grade | null>(() => loadSavedProfile()?.grade ?? null);
+  const [profileError, setProfileError] = useState<string>('');
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty | null>(null);
   const [selectedLessonTitle, setSelectedLessonTitle] = useState<string | null>(null);
   const [quizMode, setQuizMode] = useState<QuizMode>('difficulty');
   const [focusedKnowledgeLesson, setFocusedKnowledgeLesson] = useState<string | null>(null);
   const [expandedDifficultyLessons, setExpandedDifficultyLessons] = useState<Record<string, boolean>>({});
-  const [semesterFilter, setSemesterFilter] = useState<SemesterFilter>('all');
+  const [semesterFilter, setSemesterFilter] = useState<SemesterFilter>(SHOW_ONLY_SEMESTER_1 ? 1 : 'all');
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<number, unknown>>({});
@@ -339,14 +369,40 @@ export default function App() {
 
   const goHome = () => {
     setCurrentScreen('home');
-    setSelectedGrade(null);
+    setNameInput(studentName);
+    setDraftGrade(selectedGrade);
+    setProfileError('');
     setSelectedSubject(null);
     setSelectedDifficulty(null);
     setSelectedLessonTitle(null);
     setQuizMode('difficulty');
     setFocusedKnowledgeLesson(null);
     setExpandedDifficultyLessons({});
-    setSemesterFilter('all');
+    setSemesterFilter(SHOW_ONLY_SEMESTER_1 ? 1 : 'all');
+  };
+
+  const handleStartReview = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const trimmedName = nameInput.trim();
+    if (!trimmedName) {
+      setProfileError('Em hãy nhập tên của mình trước khi bắt đầu nhé!');
+      return;
+    }
+    if (!draftGrade) {
+      setProfileError('Em hãy chọn khối lớp (Lớp 3, 4 hoặc 5) nhé!');
+      return;
+    }
+    setProfileError('');
+    setStudentName(trimmedName);
+    try {
+      window.localStorage.setItem(
+        STUDENT_PROFILE_KEY,
+        JSON.stringify({ name: trimmedName, grade: draftGrade })
+      );
+    } catch {
+      // Ignore storage quota or private mode errors
+    }
+    goToSubjects(draftGrade);
   };
 
   const goToSubjects = (grade: Grade) => {
@@ -374,6 +430,7 @@ export default function App() {
   ): Question[] => {
     if (!grade || !subject) return [];
     const all = questionBank[grade]?.[subject] ?? [];
+    if (SHOW_ONLY_SEMESTER_1) return all.filter((q) => q.semester === 1);
     if (sem === 'all') return all;
     return all.filter((q) => q.semester === sem);
   };
@@ -420,7 +477,9 @@ export default function App() {
 
   const startLessonQuiz = (lessonTitle: string) => {
     if (!selectedGrade || !selectedSubject) return;
-    const allSubjectQuestions = questionBank[selectedGrade]?.[selectedSubject] ?? [];
+    const allSubjectQuestions = SHOW_ONLY_SEMESTER_1
+      ? (questionBank[selectedGrade]?.[selectedSubject] ?? []).filter((q) => q.semester === 1)
+      : questionBank[selectedGrade]?.[selectedSubject] ?? [];
     const lessonQuestions = [...getQuestionsForLesson(allSubjectQuestions, lessonTitle)];
     if (lessonQuestions.length === 0) return;
 
@@ -627,6 +686,7 @@ export default function App() {
         const attemptId = `attempt-${Date.now()}`;
         const newAttempt: QuizAttemptRecord = {
           id: attemptId,
+          studentName: studentName || undefined,
           grade: selectedGrade,
           subject: selectedSubject,
           score: finalScore,
@@ -743,53 +803,132 @@ export default function App() {
     >
       <div className="text-center space-y-4 max-w-2xl">
         <p className="text-sm font-bold text-indigo-600 tracking-wide">
-          Bộ sách Kết nối tri thức với cuộc sống · Học kì 1 &amp; Học kì 2
+          {SHOW_ONLY_SEMESTER_1
+            ? 'Bộ sách Kết nối tri thức với cuộc sống · Học kì 1'
+            : 'Bộ sách Kết nối tri thức với cuộc sống · Học kì 1 & Học kì 2'}
         </p>
         <h1 className="text-4xl md:text-5xl font-extrabold text-indigo-900 tracking-tight text-balance">
-          Ôn Tập Cả Năm Tin Học &amp; Công Nghệ
+          {SHOW_ONLY_SEMESTER_1
+            ? 'Ôn Tập Học Kì 1 Tin Học & Công Nghệ'
+            : 'Ôn Tập Cả Năm Tin Học & Công Nghệ'}
         </h1>
         <p className="text-lg text-slate-600 font-medium">
-          Tổng hợp đầy đủ kiến thức trọng tâm và bộ câu hỏi luyện tập theo từng bài học. Chọn khối lớp của em nhé!
+          {studentName
+            ? `Chào mừng ${studentName} quay lại! Kiểm tra tên, chọn khối lớp và bắt đầu ôn tập nhé.`
+            : 'Tổng hợp đầy đủ kiến thức trọng tâm và bộ câu hỏi luyện tập theo từng bài học. Nhập tên và chọn khối lớp của em nhé!'}
         </p>
       </div>
 
-      <motion.div
-        variants={containerVariants}
+      <motion.form
+        onSubmit={handleStartReview}
+        variants={itemVariants}
         initial="initial"
         animate="animate"
-        className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl px-2"
+        className="w-full max-w-4xl bg-white/95 rounded-3xl p-6 md:p-8 shadow-xl border border-indigo-100 space-y-6"
       >
-        {([3, 4, 5] as Grade[]).map((grade) => {
-          const tinCount = questionBank[grade].tinhoc.length;
-          const cnCount = questionBank[grade].congnghe.length;
-          const tinLessons = knowledgeBank[grade].tinhoc.topics.reduce((a, t) => a + t.lessons.length, 0);
-          const cnLessons = knowledgeBank[grade].congnghe.topics.reduce((a, t) => a + t.lessons.length, 0);
+        <div className="space-y-2">
+          <label
+            htmlFor="student-name-input"
+            className="flex items-center gap-2 text-sm font-extrabold text-indigo-900"
+          >
+            <User size={18} className="text-indigo-600" />
+            <span>1. Nhập tên của em</span>
+          </label>
+          <input
+            id="student-name-input"
+            type="text"
+            value={nameInput}
+            maxLength={40}
+            autoComplete="name"
+            onChange={(e) => {
+              setNameInput(e.target.value);
+              if (profileError) setProfileError('');
+            }}
+            placeholder="Ví dụ: Nguyễn Minh An"
+            className="w-full px-4 py-3.5 text-base md:text-lg font-semibold text-slate-800 bg-indigo-50/40 border-2 border-indigo-100 rounded-2xl focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all placeholder:text-slate-400 placeholder:font-normal"
+          />
+        </div>
 
-          return (
-            <motion.button
-              variants={itemVariants}
-              id={`grade-${grade}`}
-              key={grade}
-              onClick={() => goToSubjects(grade)}
-              whileHover={{ scale: 1.02, translateY: -6 }}
-              className="group relative bg-white rounded-3xl p-8 shadow-lg transition-all duration-300 border border-indigo-100 border-b-8 border-b-indigo-200 hover:border-b-indigo-500 text-left cursor-pointer"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold text-indigo-600">Tiểu học KNTT</span>
-                <Star
-                  size={24}
-                  className="text-amber-400 opacity-60 group-hover:opacity-100 transition-opacity"
-                  fill="currentColor"
-                />
-              </div>
-              <h2 className="text-4xl font-black text-indigo-800 mb-2">Lớp {grade}</h2>
-              <p className="text-slate-600 font-medium text-sm">
-                {tinLessons + cnLessons} bài kiến thức · {tinCount + cnCount} câu hỏi cả năm
-              </p>
-            </motion.button>
-          );
-        })}
-      </motion.div>
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-indigo-900">
+            <GraduationCap size={18} className="text-indigo-600" />
+            <span>2. Chọn khối lớp ôn tập</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {([3, 4, 5] as Grade[]).map((grade) => {
+              const isSelected = draftGrade === grade;
+              const tinCount = questionBank[grade].tinhoc.filter((q) => !SHOW_ONLY_SEMESTER_1 || q.semester === 1).length;
+              const cnCount = questionBank[grade].congnghe.filter((q) => !SHOW_ONLY_SEMESTER_1 || q.semester === 1).length;
+              const tinLessons = knowledgeBank[grade].tinhoc.topics
+                .filter((t) => !SHOW_ONLY_SEMESTER_1 || t.semester === 1)
+                .reduce((a, t) => a + t.lessons.length, 0);
+              const cnLessons = knowledgeBank[grade].congnghe.topics
+                .filter((t) => !SHOW_ONLY_SEMESTER_1 || t.semester === 1)
+                .reduce((a, t) => a + t.lessons.length, 0);
+
+              return (
+                <motion.button
+                  type="button"
+                  id={`grade-${grade}`}
+                  key={grade}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setDraftGrade(grade);
+                    if (profileError) setProfileError('');
+                  }}
+                  whileHover={{ scale: 1.02, translateY: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`group relative rounded-2xl p-6 transition-all duration-200 border-2 text-left cursor-pointer ${
+                    isSelected
+                      ? 'bg-indigo-50/80 border-indigo-600 border-b-4 shadow-md ring-4 ring-indigo-100'
+                      : 'bg-white border-indigo-100 border-b-4 border-b-indigo-200 hover:border-indigo-400 shadow-sm'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold text-indigo-600">Tiểu học KNTT</span>
+                    {isSelected ? (
+                      <CheckCircle2 size={22} className="text-indigo-600" />
+                    ) : (
+                      <Star
+                        size={20}
+                        className="text-amber-400 opacity-60 group-hover:opacity-100 transition-opacity"
+                        fill="currentColor"
+                      />
+                    )}
+                  </div>
+                  <h2 className="text-3xl font-black text-indigo-800 mb-1.5">Lớp {grade}</h2>
+                  <p className="text-slate-600 font-medium text-xs sm:text-sm tabular-nums">
+                    {tinLessons + cnLessons} bài kiến thức · {tinCount + cnCount} câu hỏi {SHOW_ONLY_SEMESTER_1 ? 'Học kì 1' : 'cả năm'}
+                  </p>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+
+        {profileError && (
+          <p
+            id="profile-error"
+            role="alert"
+            className="text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 text-center"
+          >
+            {profileError}
+          </p>
+        )}
+
+        <div className="flex justify-center pt-1">
+          <motion.button
+            id="start-review-btn"
+            type="submit"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-extrabold rounded-full shadow-lg hover:shadow-indigo-500/40 transition-all cursor-pointer whitespace-nowrap"
+          >
+            <span>Bắt đầu ôn tập</span>
+            <ChevronRight size={20} />
+          </motion.button>
+        </div>
+      </motion.form>
     </motion.div>
   );
 
@@ -816,7 +955,7 @@ export default function App() {
       </div>
 
       <h3 className="text-2xl font-bold text-center text-indigo-900 mb-8">
-        Hôm nay em muốn ôn môn gì?
+        {studentName ? `${studentName} ơi, hôm nay em muốn ôn môn gì?` : 'Hôm nay em muốn ôn môn gì?'}
       </h3>
 
       <motion.div
@@ -826,9 +965,13 @@ export default function App() {
         className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl"
       >
         {(Object.entries(subjectsInfo) as [Subject, (typeof subjectsInfo)[Subject]][]).map(([key, subject]) => {
-          const qCount = selectedGrade ? questionBank[selectedGrade][key].length : 0;
+          const qCount = selectedGrade
+            ? questionBank[selectedGrade][key].filter((q) => !SHOW_ONLY_SEMESTER_1 || q.semester === 1).length
+            : 0;
           const lCount = selectedGrade
-            ? knowledgeBank[selectedGrade][key].topics.reduce((a, t) => a + t.lessons.length, 0)
+            ? knowledgeBank[selectedGrade][key].topics
+                .filter((t) => !SHOW_ONLY_SEMESTER_1 || t.semester === 1)
+                .reduce((a, t) => a + t.lessons.length, 0)
             : 0;
 
           return (
@@ -844,7 +987,7 @@ export default function App() {
               <span className="text-3xl font-bold">{subject.title}</span>
               <p className="text-sm text-white/90 leading-relaxed max-w-xs">{subject.subtitle}</p>
               <div className="text-xs font-semibold text-white/85 pt-1 tabular-nums">
-                {lCount} bài học · {qCount} câu hỏi cả năm
+                {lCount} bài học · {qCount} câu hỏi {SHOW_ONLY_SEMESTER_1 ? 'Học kì 1' : 'cả năm'}
               </div>
             </motion.button>
           );
@@ -864,13 +1007,12 @@ export default function App() {
     const easyCount = Math.min(10, pool.length);
     const mediumCount = Math.min(20, pool.length);
     const hardCount = Math.min(30, pool.length);
-    const visibleTopics = knowledgeBank[selectedGrade][selectedSubject].topics.filter(
-      (topic) => semesterFilter === 'all' || topic.semester === semesterFilter
+    const visibleTopics = knowledgeBank[selectedGrade][selectedSubject].topics.filter((topic) =>
+      SHOW_ONLY_SEMESTER_1 ? topic.semester === 1 : semesterFilter === 'all' || topic.semester === semesterFilter
     );
-    const lessonTotal = knowledgeBank[selectedGrade][selectedSubject].topics.reduce(
-      (a, t) => a + t.lessons.length,
-      0
-    );
+    const lessonTotal = knowledgeBank[selectedGrade][selectedSubject].topics
+      .filter((topic) => !SHOW_ONLY_SEMESTER_1 || topic.semester === 1)
+      .reduce((a, t) => a + t.lessons.length, 0);
 
     return (
       <motion.div
@@ -905,13 +1047,15 @@ export default function App() {
             </div>
             <div>
               <div className="text-xs font-semibold text-indigo-600 mb-1">
-                Kiến thức trọng tâm · {lessonTotal} bài học cả năm
+                Kiến thức trọng tâm · {lessonTotal} bài học {SHOW_ONLY_SEMESTER_1 ? 'Học kì 1' : 'cả năm'}
               </div>
               <h3 className="text-xl font-extrabold text-slate-900">
                 Ôn tập lý thuyết theo sách giáo khoa KNTT
               </h3>
               <p className="text-sm text-slate-600 mt-1">
-                Xem tóm tắt từng bài học và phần ghi nhớ Học kì 1 &amp; Học kì 2 trước khi làm bài tập.
+                {SHOW_ONLY_SEMESTER_1
+                  ? 'Xem tóm tắt từng bài học và phần ghi nhớ Học kì 1 trước khi làm bài tập.'
+                  : 'Xem tóm tắt từng bài học và phần ghi nhớ Học kì 1 & Học kì 2 trước khi làm bài tập.'}
               </p>
             </div>
           </div>
@@ -938,27 +1082,29 @@ export default function App() {
             </p>
           </div>
 
-          <div className="inline-flex items-center p-1 bg-white border border-indigo-100 rounded-xl shadow-sm self-start">
-            {(
-              [
-                { value: 'all', label: 'Cả năm' },
-                { value: 1, label: 'Học kì 1' },
-                { value: 2, label: 'Học kì 2' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.value}
-                onClick={() => setSemesterFilter(tab.value)}
-                className={`px-4 py-2 text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  semesterFilter === tab.value
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-indigo-800'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          {!SHOW_ONLY_SEMESTER_1 && (
+            <div className="inline-flex items-center p-1 bg-white border border-indigo-100 rounded-xl shadow-sm self-start">
+              {(
+                [
+                  { value: 'all', label: 'Cả năm' },
+                  { value: 1, label: 'Học kì 1' },
+                  { value: 2, label: 'Học kì 2' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.value}
+                  onClick={() => setSemesterFilter(tab.value)}
+                  className={`px-4 py-2 text-sm font-bold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                    semesterFilter === tab.value
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-indigo-800'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <motion.div
@@ -1038,7 +1184,7 @@ export default function App() {
               <p className="text-sm text-slate-600 mt-1 leading-relaxed tabular-nums">
                 {incorrectPool.length > 0
                   ? `Có ${incorrectPool.length} câu hỏi em từng làm sai hoặc hết giờ (${semesterLabel}). Trả lời đúng lại sẽ tự động gỡ khỏi danh sách cần ôn.`
-                  : allSubjectIncorrectCount > 0
+                  : !SHOW_ONLY_SEMESTER_1 && allSubjectIncorrectCount > 0
                   ? `Không có câu sai nào trong phạm vi ${semesterLabel}. Em có ${allSubjectIncorrectCount} câu sai ở học kì khác — chọn "Cả năm" để ôn tập.`
                   : 'Chưa có câu trả lời sai nào được lưu. Khi em làm sai hoặc hết giờ, câu hỏi sẽ xuất hiện tại đây để ôn lại.'}
               </p>
@@ -1744,9 +1890,15 @@ export default function App() {
                     >
                       <span>
                         {isTimeOut
-                          ? 'Hết giờ rồi em ơi!'
+                          ? studentName
+                            ? `Hết giờ rồi, ${studentName} ơi!`
+                            : 'Hết giờ rồi em ơi!'
                           : checkAnswer(currentQuestionIndex)
-                          ? 'Chính xác! Giỏi lắm!'
+                          ? studentName
+                            ? `Chính xác! Giỏi lắm, ${studentName}!`
+                            : 'Chính xác! Giỏi lắm!'
+                          : studentName
+                          ? `Chưa đúng rồi, ${studentName} cố lên nhé!`
                           : 'Chưa đúng rồi em ơi!'}
                       </span>
                       {!isTimeOut && currentDuration !== undefined && (
@@ -1887,10 +2039,17 @@ export default function App() {
               )}
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2">
-              {isPerfect ? 'Xuất sắc! Điểm tối đa!' : 'Hoàn thành bài tập!'}
+              {isPerfect
+                ? studentName
+                  ? `Xuất sắc, ${studentName}! Điểm tối đa!`
+                  : 'Xuất sắc! Điểm tối đa!'
+                : studentName
+                ? `Hoàn thành bài tập, ${studentName}!`
+                : 'Hoàn thành bài tập!'}
             </h2>
             <p className="text-lg md:text-xl text-gray-600 mb-2 font-medium tabular-nums">
-              Em đã đúng <span className="font-extrabold text-indigo-700">{score}</span> trên tổng số{' '}
+              {studentName ? `${studentName} đã đúng ` : 'Em đã đúng '}
+              <span className="font-extrabold text-indigo-700">{score}</span> trên tổng số{' '}
               <span className="font-extrabold text-indigo-700">{total}</span> câu.
             </p>
             <p className="text-sm text-slate-500 mb-8 tabular-nums">
@@ -2181,7 +2340,19 @@ export default function App() {
             </button>
 
             <div className="flex items-center gap-3 sm:gap-4 text-sm font-semibold text-slate-600 whitespace-nowrap shrink-0">
-              {selectedGrade && (
+              {studentName && (
+                <button
+                  id="student-profile-btn"
+                  type="button"
+                  onClick={goHome}
+                  title="Đổi tên hoặc khối lớp"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-colors max-w-[160px] cursor-pointer"
+                >
+                  <User size={15} className="shrink-0" />
+                  <span className="truncate font-bold">{studentName}</span>
+                </button>
+              )}
+              {selectedGrade && currentScreen !== 'home' && (
                 <button
                   onClick={() => goToSubjects(selectedGrade)}
                   className="hidden sm:inline-block hover:text-indigo-700 transition-colors cursor-pointer"
